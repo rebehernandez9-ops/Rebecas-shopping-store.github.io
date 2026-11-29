@@ -3,45 +3,291 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mi Tienda Online</title>
-<link rel="stylesheet" href="css/estilos.css">
+<title>Rebeca's Shopping Store</title>
+
+<style>
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: #fffafa;
+color: #493841;
+}
+
+header {
+background: #f8dce7;
+text-align: center;
+padding: 28px 15px;
+}
+
+header h1 {
+color: #a64d70;
+margin: 0;
+font-size: 28px;
+}
+
+header p {
+margin-bottom: 0;
+}
+
+nav {
+background: white;
+padding: 16px;
+display: flex;
+justify-content: center;
+gap: 25px;
+flex-wrap: wrap;
+box-shadow: 0 2px 8px #00000008;
+}
+
+nav a {
+color: #a64d70;
+text-decoration: none;
+font-weight: bold;
+}
+
+.hero {
+background: #fff0f5;
+text-align: center;
+padding: 65px 20px;
+}
+
+.hero h2 {
+font-size: 34px;
+color: #a64d70;
+}
+
+.hero button, .buy-button {
+background: #c45c87;
+color: white;
+border: none;
+padding: 12px 22px;
+border-radius: 25px;
+cursor: pointer;
+font-weight: bold;
+}
+
+.products {
+padding: 35px 20px;
+text-align: center;
+}
+
+.product-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+gap: 22px;
+max-width: 1100px;
+margin: 25px auto;
+}
+
+.product {
+background: white;
+border-radius: 15px;
+padding: 15px;
+box-shadow: 0 3px 12px #00000010;
+}
+
+.product img {
+width: 100%;
+height: 220px;
+object-fit: cover;
+border-radius: 12px;
+}
+
+.price {
+color: #c45c87;
+font-size: 19px;
+font-weight: bold;
+}
+
+.cart {
+background: white;
+max-width: 700px;
+margin: 25px auto;
+padding: 22px;
+border-radius: 15px;
+box-shadow: 0 3px 12px #00000010;
+}
+
+.cart-item {
+display: flex;
+justify-content: space-between;
+gap: 10px;
+padding: 10px 0;
+border-bottom: 1px solid #eee;
+}
+
+.whatsapp {
+background: #218c59;
+color: white;
+border: none;
+border-radius: 25px;
+padding: 13px 20px;
+cursor: pointer;
+width: 100%;
+font-weight: bold;
+}
+
+footer {
+background: #f8dce7;
+text-align: center;
+padding: 30px 15px;
+margin-top: 40px;
+}
+
+@media(max-width: 500px) {
+.hero h2 {
+font-size: 26px;
+}
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <h1>Mi Tienda Online</h1>
-
-    <nav>
-        <a href="index.html">Inicio</a>
-        <a href="productos.html">Productos</a>
-        <a href="carrito.html">Carrito</a>
-        <a href="contacto.html">Contacto</a>
-    </nav>
+<h1>Rebeca's Shopping Store</h1>
+<p>Your favorite finds, all in one place.</p>
 </header>
 
-<section class="hero">
-    <h2>Las mejores ofertas</h2>
-    <p>Compra fácil y segura.</p>
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#productos">Productos</a>
+<a href="#carrito">Mi carrito</a>
+<a href="#contacto">Contacto</a>
+</nav>
+
+<section class="hero" id="inicio">
+<h2>¡Encuentra tus favoritos!</h2>
+<p>Descubre nuestra colección de productos.</p>
+<a href="#productos">
+<button>Ver catálogo</button>
+</a>
 </section>
 
-<section class="productos">
+<section class="products" id="productos">
+<h2>Nuestros productos</h2>
 
-    <div class="producto">
-        <img src="img/producto1.jpg" alt="Producto">
-        <h3>Producto 1</h3>
-        <p>29.99 €</p>
-        <button>Añadir al carrito</button>
-    </div>
+<div class="product-grid">
 
-    <div class="producto">
-        <img src="img/producto2.jpg" alt="Producto">
-        <h3>Producto 2</h3>
-        <p>49.99 €</p>
-        <button>Añadir al carrito</button>
-    </div>
+<div class="product">
+<img src="https://placehold.co/400x400/f8dce7/a64d70?text=Producto+1" alt="Producto 1">
+<h3>Producto de ejemplo 1</h3>
+<p class="price">C$ 350</p>
+<button class="buy-button" onclick="addToCart('Producto 1',350)">
+Agregar al carrito
+</button>
+</div>
 
+<div class="product">
+<img src="https://placehold.co/400x400/f8dce7/a64d70?text=Producto+2" alt="Producto 2">
+<h3>Producto de ejemplo 2</h3>
+<p class="price">C$ 450</p>
+<button class="buy-button" onclick="addToCart('Producto 2',450)">
+Agregar al carrito
+</button>
+</div>
+
+<div class="product">
+<img src="https://placehold.co/400x400/f8dce7/a64d70?text=Producto+3" alt="Producto 3">
+<h3>Producto de ejemplo 3</h3>
+<p class="price">C$ 550</p>
+<button class="buy-button" onclick="addToCart('Producto 3',550)">
+Agregar al carrito
+</button>
+</div>
+
+</div>
 </section>
+
+<section class="cart" id="carrito">
+<h2>Mi carrito de compras</h2>
+<div id="cart-items">
+Tu carrito está vacío.
+</div>
+
+<h3 id="total">Total: C$ 0</h3>
+
+<button class="whatsapp" onclick="sendOrder()">
+Realizar pedido por WhatsApp
+</button>
+</section>
+
+<footer id="contacto">
+<h3>Rebeca's Shopping Store</h3>
+<p>Managua, Nicaragua</p>
+<p>¡Gracias por visitarnos!</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(name, price) {
+cart.push({name, price});
+updateCart();
+}
+
+function updateCart() {
+const container = document.getElementById("cart-items");
+const totalElement = document.getElementById("total");
+
+if (cart.length === 0) {
+container.textContent = "Tu carrito está vacío.";
+} else {
+container.innerHTML = "";
+
+cart.forEach((item, index) => {
+const row = document.createElement("div");
+row.className = "cart-item";
+
+const description = document.createElement("span");
+description.textContent =
+item.name + " - C$ " + item.price;
+
+const remove = document.createElement("button");
+remove.textContent = "Eliminar";
+remove.onclick = () => {
+cart.splice(index, 1);
+updateCart();
+};
+
+row.append(description, remove);
+container.appendChild(row);
+});
+}
+
+const total = cart.reduce((sum, item) => sum + item.price, 0);
+totalElement.textContent = "Total: C$ " + total.toLocaleString("es-NI");
+}
+
+function sendOrder() {
+if (cart.length === 0) {
+alert("Primero agrega productos al carrito.");
+return;
+}
+
+const phone = "505XXXXXXXX";
+
+const details = cart.map(item =>
+item.name + " - C$ " + item.price
+).join("\n");
+
+const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+const message =
+"Hola, quiero realizar un pedido en Rebeca's Shopping Store:\n\n" +
+details + "\n\nTotal: C$ " + total;
+
+window.open(
+"https://wa.me/" + phone + "?text=" + encodeURIComponent(message),
+"_blank"
+);
+}
+</script>
 
 </body>
 </html>
+
